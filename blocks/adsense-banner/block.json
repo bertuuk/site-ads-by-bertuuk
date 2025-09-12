@@ -10,6 +10,10 @@
     "html": false
   },
   "attributes": {
+    "adType": { 
+      "type": "string", 
+      "default": "display" 
+    },
     "adSlot": {
       "type": "string"
     },
@@ -17,15 +21,14 @@
       "type": "string"
     },
     "responsive": {
-      "type": "boolean",
-      "default": true
+      "type": "boolean"
     },
     "showOnMobile": {
-      "type": "boolean",
-      "default": true
+      "type": "boolean"
     }
   },
+  "textdomain": "site-ads-adsense-banner",
   "editorScript": "site-ads-by-bertuuk/adsense-banner",
-  "style": "site-ads-adsense-banner",
+	"style": "file:./style.css",
   "render": "file:./render.php"
 }
