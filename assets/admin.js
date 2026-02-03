@@ -1,8 +1,2 @@
-/******/ (() => { // webpackBootstrap
-/*!*************************!*\
-  !*** ./src/js/admin.js ***!
-  \*************************/
-console.log('Site Ads admin JS loaded');
-/******/ })()
-;
+console.log("Site Ads admin JS loaded");function sabGenerateIndexNowKey(t){const e="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-",n=e.length;let a="";if(window.crypto&&window.crypto.getRandomValues){const r=new Uint32Array(t);window.crypto.getRandomValues(r);for(let o=0;o<t;o+=1)a+=e[r[o]%n];return a}for(let r=0;r<t;r+=1)a+=e[Math.floor(Math.random()*n)];return a}document.addEventListener("DOMContentLoaded",()=>{const t=document.getElementById("sab_indexnow_key"),e=document.getElementById("sab_indexnow_generate_key"),n=document.getElementById("sab_indexnow_test_key"),a=document.getElementById("sab_indexnow_test_status"),r=document.querySelector(".sab-indexnow-key-test");t&&e&&e.addEventListener("click",()=>{const n=parseInt(e.dataset.length||"32",10),a=sabGenerateIndexNowKey(Number.isNaN(n)?32:n);t.value=a,t.dispatchEvent(new Event("change"))}),n&&a&&r&&n.addEventListener("click",async()=>{const t=r.dataset.key||"",e=r.dataset.url||"";if(!t||!e){a.textContent="Set a key and save settings first.",a.className="sab-status sab-status--error";return}a.textContent="Testing...",a.className="sab-status";try{const n=await fetch(e,{cache:"no-store"}),r=await n.text();if(!n.ok){a.textContent=`Error ${n.status}`,a.className="sab-status sab-status--error";return}if(r.trim()!==t){a.textContent="Response does not match key.",a.className="sab-status sab-status--error";return}a.textContent="OK",a.className="sab-status sab-status--success"}catch(t){a.textContent="Request failed.",a.className="sab-status sab-status--error"}})});
 //# sourceMappingURL=admin.js.map

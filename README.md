@@ -11,6 +11,7 @@ This plugin allows you to:
 - Set visibility rules by user role
 - Define default ad behavior for blocks
 - Inject global tracking scripts (GA4, GTM, etc.)
+- Send IndexNow notifications for published/updated/deleted content
 - Manage all options from a single, accessible admin page (Yoast-style)
 
 ---
@@ -25,6 +26,7 @@ This plugin allows you to:
 - Script injection via `<head>` and `wp_body_open`
 - Role-based ad visibility with `has-ads` / `has-no-ads` body classes
 - Central visibility control with `sab_should_show_ads()`
+- IndexNow integration with key file serving and automatic submissions
 - Translatable (`Text Domain: site-ads-by-bertuuk`)
 
 ---
@@ -49,6 +51,14 @@ This plugin allows you to:
    - Enable or disable global script injection
    - Paste your GA4, GTM, or other tracking scripts
    - Include a `<noscript>` GTM fallback after `<body>` via `wp_body_open`
+
+4. **IndexNow**  
+   In the "IndexNow" tab, you can:
+   - Enable IndexNow submissions
+   - Set your IndexNow key (8-128 chars: letters, numbers, hyphen)
+   - Choose an endpoint or enter a custom one
+   - Confirm the key file URL served at `https://yoursite/{key}.txt`
+   - Select which public post types should be submitted
 
 ---
 

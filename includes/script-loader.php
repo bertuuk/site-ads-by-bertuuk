@@ -23,6 +23,14 @@ function sab_enqueue_admin_assets( $hook_suffix ) {
 		[],
 		filemtime( plugin_dir_path( dirname( __FILE__ ) ) . 'assets/admin.css' )
 	);
+
+	wp_enqueue_script(
+		'sab-admin-js',
+		$plugin_url . 'assets/admin.js',
+		[],
+		filemtime( plugin_dir_path( dirname( __FILE__ ) ) . 'assets/admin.js' ),
+		true
+	);
 }
 
 /**

@@ -26,11 +26,44 @@ if (empty($attrs['showOnMobile']) && function_exists('wp_is_mobile') && wp_is_mo
 if (empty($client) || empty($attrs['adSlot'])) {
 	return ''; // sense client/slot no podem renderitzar unitat manual
 }
+
+$format = !empty($attrs['adFormat']) ? $attrs['adFormat'] : 'auto';
+if ($attrs['adType'] === 'in-article') {
+	$format = 'fluid';
+}
+
+$default_heights = [
+	'rectangle' => ['desktop' => 250, 'mobile' => 250],
+	'horizontal' => ['desktop' => 90, 'mobile' => 100],
+	'vertical' => ['desktop' => 600, 'mobile' => 250],
+	'auto' => ['desktop' => 280, 'mobile' => 250],
+	'fluid' => ['desktop' => 280, 'mobile' => 250],
+	'native' => ['desktop' => 300, 'mobile' => 250],
+];
+$defaults_for_format = $default_heights[$format] ?? $default_heights['auto'];
+
+$min_height_desktop = array_key_exists('minHeightDesktop', $attrs) && is_numeric($attrs['minHeightDesktop'])
+	? max(0, (int) $attrs['minHeightDesktop'])
+	: $defaults_for_format['desktop'];
+$min_height_mobile = array_key_exists('minHeightMobile', $attrs) && is_numeric($attrs['minHeightMobile'])
+	? max(0, (int) $attrs['minHeightMobile'])
+	: $defaults_for_format['mobile'];
+
+$style_vars = sprintf(
+	'--sab-ad-min-height:%dpx; --sab-ad-min-height-mobile:%dpx;',
+	$min_height_desktop,
+	$min_height_mobile
+);
+
 // Classe helper per CSS per amagar a mòbil si cal (implementació CSS a la teva theme/asset)
-$classes = ['sab-adsense-block', 'sab-adtype-' . sanitize_html_class($attrs['adType'])];
+$classes = [
+	'sab-adsense-block',
+	'sab-adtype-' . sanitize_html_class($attrs['adType']),
+	'sab-format-' . sanitize_html_class($format),
+];
 ?>
 <div <?php echo get_block_wrapper_attributes(); ?>>
-	<div class="sab-adsense-block" data-slot="<?php echo esc_attr($attrs['adSlot']); ?>">
+	<div class="<?php echo esc_attr(implode(' ', $classes)); ?>" style="<?php echo esc_attr($style_vars); ?>" data-slot="<?php echo esc_attr($attrs['adSlot']); ?>">
 		<ins class="adsbygoogle"
 			style="display:block"
 			data-ad-client="<?php echo esc_attr(get_option('sab_adsense_client_id', '')); ?>"

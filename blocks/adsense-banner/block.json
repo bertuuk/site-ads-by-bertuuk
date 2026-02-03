@@ -25,6 +25,12 @@
     },
     "showOnMobile": {
       "type": "boolean"
+    },
+    "minHeightDesktop": {
+      "type": "number"
+    },
+    "minHeightMobile": {
+      "type": "number"
     }
   },
   "textdomain": "site-ads-adsense-banner",

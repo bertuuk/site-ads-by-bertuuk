@@ -12,10 +12,12 @@ require_once __DIR__ . '/admin/settings-page.php';
 require_once __DIR__ . '/admin/tabs/ads.php';
 require_once __DIR__ . '/admin/tabs/block-defaults.php';
 require_once __DIR__ . '/admin/tabs/tracking.php';
+require_once __DIR__ . '/admin/tabs/indexnow.php';
 require_once __DIR__ . '/settings.php';
 require_once __DIR__ . '/script-loader.php';
 require_once __DIR__ . '/visibility.php';
 require_once __DIR__ . '/helpers.php';
+require_once __DIR__ . '/indexnow.php';
 
 // Register block scripts and styles
 function sab_register_adsense_banner_block()

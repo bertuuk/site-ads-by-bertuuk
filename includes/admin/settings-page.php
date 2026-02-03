@@ -15,6 +15,7 @@ function sab_render_settings_page() {
 		'ads'      => __( 'Ads', 'site-ads-by-bertuuk' ),
         'block-defaults' => __( 'Block Defaults', 'site-ads-by-bertuuk' ),
 		'tracking' => __( 'Tracking', 'site-ads-by-bertuuk' ),
+		'indexnow' => __( 'IndexNow', 'site-ads-by-bertuuk' ),
 	];
 
 	echo '<div class="wrap">';

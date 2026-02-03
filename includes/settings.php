@@ -102,6 +102,44 @@ function sab_register_settings()
         'sanitize_callback' => null,
         'default'           => '',
     ]);
+
+    /**
+     * 🔹 GROUP 4: IndexNow
+     */
+    register_setting('sab_indexnow_settings_group', 'sab_indexnow_enabled', [
+        'type'              => 'boolean',
+        'description'       => __('Enable IndexNow submissions', 'site-ads-by-bertuuk'),
+        'sanitize_callback' => 'rest_sanitize_boolean',
+        'default'           => false,
+    ]);
+
+    register_setting('sab_indexnow_settings_group', 'sab_indexnow_key', [
+        'type'              => 'string',
+        'description'       => __('IndexNow key', 'site-ads-by-bertuuk'),
+        'sanitize_callback' => 'sab_sanitize_indexnow_key',
+        'default'           => '',
+    ]);
+
+    register_setting('sab_indexnow_settings_group', 'sab_indexnow_endpoint', [
+        'type'              => 'string',
+        'description'       => __('IndexNow endpoint URL', 'site-ads-by-bertuuk'),
+        'sanitize_callback' => 'sab_sanitize_indexnow_endpoint',
+        'default'           => 'https://api.indexnow.org/indexnow',
+    ]);
+
+    register_setting('sab_indexnow_settings_group', 'sab_indexnow_key_location', [
+        'type'              => 'string',
+        'description'       => __('IndexNow key location override', 'site-ads-by-bertuuk'),
+        'sanitize_callback' => 'sab_sanitize_indexnow_key_location',
+        'default'           => '',
+    ]);
+
+    register_setting('sab_indexnow_settings_group', 'sab_indexnow_post_types', [
+        'type'              => 'array',
+        'description'       => __('Post types to submit via IndexNow', 'site-ads-by-bertuuk'),
+        'sanitize_callback' => 'sab_sanitize_indexnow_post_types',
+        'default'           => [],
+    ]);
 }
 
 /**
@@ -121,4 +159,79 @@ function sab_sanitize_roles_array($input)
         return [];
     }
     return array_map('sanitize_text_field', $input);
+}
+
+/**
+ * Sanitize IndexNow key.
+ */
+function sab_sanitize_indexnow_key($input)
+{
+    $key = preg_replace('/[^A-Za-z0-9\-]/', '', (string) $input);
+    $key = trim($key);
+
+    $length = strlen($key);
+    if ($length < 8 || $length > 128) {
+        return '';
+    }
+
+    return $key;
+}
+
+/**
+ * Sanitize IndexNow endpoint (https only).
+ */
+function sab_sanitize_indexnow_endpoint($input)
+{
+    $url = esc_url_raw(trim((string) $input));
+    if ($url === '') {
+        return '';
+    }
+
+    $parts = wp_parse_url($url);
+    if (empty($parts['scheme']) || strtolower($parts['scheme']) !== 'https') {
+        return '';
+    }
+
+    if (empty($parts['host'])) {
+        return '';
+    }
+
+    return $url;
+}
+
+/**
+ * Sanitize IndexNow keyLocation (http/https only).
+ */
+function sab_sanitize_indexnow_key_location($input)
+{
+    $url = esc_url_raw(trim((string) $input));
+    if ($url === '') {
+        return '';
+    }
+
+    $parts = wp_parse_url($url);
+    if (empty($parts['scheme']) || ! in_array(strtolower($parts['scheme']), ['http', 'https'], true)) {
+        return '';
+    }
+
+    if (empty($parts['host'])) {
+        return '';
+    }
+
+    return $url;
+}
+
+/**
+ * Sanitize IndexNow post types.
+ */
+function sab_sanitize_indexnow_post_types($input)
+{
+    if (! is_array($input)) {
+        return [];
+    }
+
+    $allowed = get_post_types(['public' => true], 'names');
+    $input = array_map('sanitize_text_field', $input);
+
+    return array_values(array_intersect($input, $allowed));
 }

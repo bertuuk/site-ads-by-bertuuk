@@ -1,0 +1,9 @@
+.sab-adsense-block {
+	min-height: var(--sab-ad-min-height, 0);
+}
+
+@media (max-width: 782px) {
+	.sab-adsense-block {
+		min-height: var(--sab-ad-min-height-mobile, var(--sab-ad-min-height, 0));
+	}
+}
